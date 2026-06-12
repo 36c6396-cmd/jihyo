@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>문지효 | Portfolio</title>
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM & RESET (디자인 시스템 및 초기화)
+           ========================================================================== */
+        :root {
+            /* 차분한 파란색 중심의 컬러 팔레트 */
+            --bg-gradient-start: #0f172a; /* 깊은 밤하늘색 */
+            --bg-gradient-end: #1e293b;   /* 차분한 다크 블루 gray */
+            --primary-blue: #3b82f6;       /* 메인 차분한 파란색 */
+            --light-blue: #60a5fa;         /* 하이라이트 파란색 */
+            --accent-glow: rgba(59, 130, 246, 0.15);
+            
+            /* 글래스모피즘 스타일 카드 설정 */
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --card-hover-border: rgba(96, 165, 250, 0.3);
+            
+            /* 텍스트 컬러 */
+            --text-main: #f8fafc;          /* 밝은 회백색 */
+            --text-muted: #94a3b8;         /* 차분한 회색 */
+            
+            /* 폰트 및 전환 효과 */
+            --font-base: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-base);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* 스크롤바 커스텀 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-gradient-start);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-blue);
+        }
+
+        /* 구조적 공통 레이아웃 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 10rem 0;
+            position: relative;
+        }
+
+        /* ==========================================================================
+           2. ANIMATIONS & BACKGROUND GLOW (애니메이션 및 미세한 배경 빛 효과)
+           ========================================================================== */
+        /* 스크롤 시 등장하는 요소의 초기 상태 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: var(--transition-smooth);
+        }
+
+        /* 스크롤 시 활성화되는 클래스 */
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 은은하게 움직이는 배경 빛 노드 */
+        .ambient-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, rgba(0,0,0,0) 70%);
+            top: -10%;
+            left: -10%;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatGlow 15s infinite alternate ease-in-out;
+        }
+
+        .ambient-glow-2 {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(96, 165, 250, 0.1) 0%, rgba(0,0,0,0) 70%);
+            bottom: -10%;
+            right: -10%;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatGlow 20s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, 50px) scale(1.2); }
+        }
+
+        /* ==========================================================================
+           3. UI COMPONENTS (공통 카드 및 컴포넌트 디자인)
+           ========================================================================== */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3.5rem;
+            letter-spacing: -0.05em;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 35px;
+            height: 4px;
+            background: var(--primary-blue);
+            border-radius: 2px;
+            transition: var(--transition-smooth);
+        }
+
+        section:hover .section-title::after {
+            width: 70px;
+        }
+
+        /* 고급 글래스모피즘 카드 스타일 */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            transition: var(--transition-smooth);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--card-hover-border);
+            box-shadow: 0 12px 40px 0 rgba(59, 130, 246, 0.15);
+        }
+
+        /* ==========================================================================
+           4. HERO SECTION (첫 화면 강렬한 비주얼 영역)
+           ========================================================================== */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--light-blue);
+            margin-bottom: 1.5rem;
+            display: block;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.03em;
+            margin-bottom: 2rem;
+            background: linear-gradient(to right, var(--text-main), #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 타이핑 텍스트 스타일링 */
+        .typing-container {
+            font-size: 1.75rem;
+            color: var(--text-muted);
+            min-height: 2.5rem;
+            font-weight: 400;
+        }
+
+        .typing-text {
+            color: var(--text-main);
+            font-weight: 500;
+            border-right: 2px solid var(--primary-blue);
+            padding-right: 4px;
+            animation: blink 0.75s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: var(--primary-blue); }
+        }
+
+        /* 스크롤 유도 다운 애로우 */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .scroll-indicator:hover {
+            color: var(--text-main);
+        }
+
+        .arrow {
+            width: 20px;
+            height: 20px;
+            border-bottom: 2px solid var(--text-muted);
+            border-right: 2px solid var(--text-muted);
+            transform: rotate(45deg);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) rotate(45deg); }
+            40% { transform: translateY(-10px) rotate(45deg); }
+            60% { transform: translateY(-5px) rotate(45deg); }
+        }
+
+        /* ==========================================================================
+           5. ABOUT ME SECTION (프로필 및 무드 카드 영역)
+           ========================================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1.8fr;
+            gap: 2.5rem;
+        }
+
+        .profile-main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+        }
+
+        /* 아바타 대체 장식 요소 */
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            border-radius: 35%;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+            animation: morphing 8s infinite ease-in-out;
+        }
+
+        @keyframes morphing {
+            0% { border-radius: 35% 65% 70% 30% / 30% 40% 60% 70%; }
+            50% { border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%; }
+            100% { border-radius: 35% 65% 70% 30% / 30% 40% 60% 70%; }
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-meta {
+            font-size: 0.95rem;
+            color: var(--light-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        /* 나의 분위기를 나타내는 메타 태그 시스템 */
+        .mood-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border: 1px solid var(--card-border);
+        }
+
+        /* 상세 소개 정보 리스트형 레이아웃 */
+        .info-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .info-row {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            align-items: center;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .info-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--light-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-value {
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+
+        /* ==========================================================================
+           6. MY SKILLS SECTION (위트 있는 역량 진행바)
+           ========================================================================== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skill-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .skill-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* 테두리와 분리된 현대적인 프로그레스 바 */
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-blue), var(--light-blue));
+            border-radius: 4px;
+            width: 0%; /* 스크롤 이벤트를 통해 애니메이션으로 채워짐 */
+            transition: width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* ==========================================================================
+           7. MY FAVORITES SECTION (호버 시 깊이감이 바뀌는 카드 레이아웃)
+           ========================================================================== */
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .fav-card {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .fav-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .fav-card:hover .fav-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .fav-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .fav-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           8. MY DREAM SECTION (비전 제시 대형 카드 타임라인 스타일)
+           ========================================================================== */
+        .dream-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .dream-card {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 꿈 카드 배경 장식 무늬 */
+        .dream-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 100%;
+            background: linear-gradient(to left, rgba(59, 130, 246, 0.03), transparent);
+            pointer-events: none;
+        }
+
+        .dream-num {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: rgba(59, 130, 246, 0.2);
+            line-height: 1;
+        }
+
+        .dream-body h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .dream-body p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* ==========================================================================
+           9. QUOTE SECTION (중앙 집중형 감성 명언 카드)
+           ========================================================================== */
+        .quote-wrapper {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+        }
+
+        .quote-card {
+            padding: 5rem 3rem;
+            background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+            position: relative;
+        }
+
+        .quote-card::before {
+            content: '“';
+            position: absolute;
+            top: 1rem;
+            left: 3rem;
+            font-size: 8rem;
+            color: rgba(59, 130, 246, 0.1);
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .quote-text {
+            font-size: 2rem;
+            font-weight: 600;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to right, #ffffff, var(--light-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+        }
+
+        /* ==========================================================================
+           10. FOOTER (하단 정보 및 저작권 명시)
+           ========================================================================== */
+        footer {
+            border-top: 1px solid var(--card-border);
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+        }
+
+        footer p {
+            letter-spacing: 0.05em;
+        }
+
+        /* ==========================================================================
+           11. RESPONSIVE DESIGN (반응형 모바일 모드 최적화)
+           ========================================================================== */
+        @media (max-width: 968px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .favorites-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .typing-container {
+                font-size: 1.3rem;
+            }
+            
+            section {
+                padding: 6rem 0;
+            }
+
+            .dream-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .quote-text {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+    <div class="ambient-glow-2"></div>
+
+    <section id="hero">
+        <div class="hero-content">
+            <span class="hero-tag">Creative Portfolio</span>
+            <h1 class="hero-title">문지효</h1>
+            <div class="typing-container">
+                <span class="typing-text"></span>
+            </div>
+        </div>
+        <a href="#about" class="scroll-indicator">
+            <span>EXPLORE</span>
+            <div class="arrow"></div>
+        </a>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title reveal">About Me</h2>
+            <div class="about-grid">
+                
+                <div class="glass-card profile-main reveal">
+                    <div class="profile-avatar">✨</div>
+                    <h3 class="profile-name">문지효</h3>
+                    <p class="profile-meta">Mundane yet Extraordinary</p>
+                    <div class="mood-tags">
+                        <span class="tag">#실수가_잦은</span>
+                        <span class="tag">#엉뚱한?</span>
+                        <span class="tag">#정신사나운</span>
+                        <span class="tag">#분주한</span>
+                    </div>
+                </div>
+
+                <div class="glass-card info-details reveal">
+                    <div class="info-row">
+                        <div class="info-label"><span>💡</span> 관심 분야</div>
+                        <div class="info-value">웹툰, 소설, 애니메이션</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label"><span>🎨</span> 현재 취미</div>
+                        <div class="info-value">웹소설 정독하기, 여백에 낙서하기</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label"><span>💤</span> 핵심 역량</div>
+                        <div class="info-value">한 번 깨지 않고 14시간 동안 숙면 취하기</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label"><span>🏠</span> 최종 목표</div>
+                        <div class="info-value">건물주로서 누리는 여유로운 창작 환경 조성</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title reveal">My Skills</h2>
+            <div class="skills-grid">
+                
+                <div class="glass-card skill-item reveal">
+                    <div class="skill-info">
+                        <span class="skill-name">🔋 14시간 연속 숙면</span>
+                        <span class="skill-desc">최상의 컨디션 회복</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar" data-level="99%"></div>
+                    </div>
+                </div>
+
+                <div class="glass-card skill-item reveal">
+                    <div class="skill-info">
+                        <span class="skill-name">📝 몰입형 소설 읽기</span>
+                        <span class="skill-desc">방대한 세계관 빠른 텍스트 스캔</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar" data-level="90%"></div>
+                    </div>
+                </div>
+
+                <div class="glass-card skill-item reveal">
+                    <div class="skill-info">
+                        <span class="skill-name">✏️ 여백 낙서하기</span>
+                        <span class="skill-desc">아이디어 구상 및 엉뚱한 상상력 시각화</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar" data-level="85%"></div>
+                    </div>
+                </div>
+
+                <div class="glass-card skill-item reveal">
+                    <div class="skill-info">
+                        <span class="skill-name">⚡ 분주하고 개성 넘치는 멀티태스킹</span>
+                        <span class="skill-desc">바쁜 일상 속 정신사나움 속의 규칙성 찾기</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar" data-level="75%"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="favorites">
+        <div class="container">
+            <h2 class="section-title reveal">My Favorites</h2>
+            <div class="favorites-grid">
+                
+                <div class="glass-card fav-card reveal">
+                    <div class="fav-icon">📱</div>
+                    <h3 class="fav-title">Webtoon</h3>
+                    <p class="fav-text">매일 밤 스크롤을 내리며 만나는 색다른 세계와 시각적 즐거움</p>
+                </div>
+
+                <div class="glass-card fav-card reveal">
+                    <div class="fav-icon">📚</div>
+                    <h3 class="fav-title">Novel</h3>
+                    <p class="fav-text">문장과 활자 사이에 숨겨진 끝없는 서사와 주인공들의 대서사시</p>
+                </div>
+
+                <div class="glass-card fav-card reveal">
+                    <div class="fav-icon">🎬</div>
+                    <h3 class="fav-title">Animation</h3>
+                    <p class="fav-text">역동적인 작화와 매력 가득한 캐릭터들의 생동감 넘치는 연출</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="dream">
+        <div class="container">
+            <h2 class="section-title reveal">My Dream & Future</h2>
+            <div class="dream-container">
+                
+                <div class="glass-card dream-card reveal">
+                    <div class="dream-num">01</div>
+                    <div class="dream-body">
+                        <h3>혼자 떠나는 유럽 배낭여행</h3>
+                        <p>누구의 방해도 받지 않고 오롯이 나만의 템포로 엉뚱하게 길을 잃어보기도 하며 자유를 가득 느끼는 여정.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card dream-card reveal">
+                    <div class="dream-num">02</div>
+                    <div class="dream-body">
+                        <h3>안정적인 경제적 독립, 건물주</h3>
+                        <p>내가 좋아하는 웹툰, 소설, 애니메이션을 온종일 마음 편히 쌓아두고 즐길 수 있는 최고의 개인 공간 소유하기.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="quote">
+        <div class="container">
+            <div class="quote-wrapper reveal">
+                <div class="glass-card quote-card">
+                    <p class="quote-text">"고양이 강아지 둘다 좋아!"</p>
+                    <p class="quote-author">- JIHYO MOON -</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Made with AI & My Imagination © 2026 Moon Ji Hyo.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* 1. 타이핑 효과 애니메이션 로직 */
+            const typingTextElement = document.querySelector('.typing-text');
+            const targetPhrase = "고양이 강아지 둘다 좋아";
+            let characterIndex = 0;
+
+            function typeWriterEffect() {
+                if (characterIndex < targetPhrase.length) {
+                    typingTextElement.textContent += targetPhrase.charAt(characterIndex);
+                    characterIndex++;
+                    setTimeout(typeWriterEffect, 120); // 타이핑 속도 조절
+                } else {
+                    // 완료 후 깜빡임 효과 유지를 위해 타이핑 바 고정 유지
+                    setTimeout(resetAndReType, 4000); // 4초 대기 후 재타이핑
+                }
+            }
+
+            function resetAndReType() {
+                typingTextElement.textContent = "";
+                characterIndex = 0;
+                typeWriterEffect();
+            }
+
+            // 첫 페이지 로드 후 즉시 타이핑 구동 시작
+            setTimeout(typeWriterEffect, 800);
+
+
+            /* 2. 스크롤 등장 효과 (Intersection Observer API 사용) */
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        
+                        // 현재 감지된 요소 내부에 프로그레스바가 있다면 스탯 게이지 상승 가동
+                        const progressBars = entry.target.querySelectorAll('.progress-bar');
+                        if (progressBars.length > 0) {
+                            progressBars.forEach(bar => {
+                                const targetLevel = bar.getAttribute('data-level');
+                                bar.style.width = targetLevel;
+                            });
+                        }
+                        
+                        // 한번 나타난 요소는 중복 연산을 피해 관찰 대상에서 제외
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15, // 요소가 15% 이상 화면에 노출될 때 실행
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            revealElements.forEach(element => {
+                revealObserver.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
